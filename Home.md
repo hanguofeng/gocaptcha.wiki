@@ -10,6 +10,7 @@ View in [[English](https://github.com/hanguofeng/gocaptcha/wiki/Home_en)][[中�
    请参考[gocaptcha-server](https://github.com/hanguofeng/gocaptcha/tree/master/samples/gocaptcha-server)
 
    [查看gocaptcha-server的说明](wiki/QuickStartGocaptchaServer)
+
    [查看自己实现服务的说明](wiki/QuickStart)
 
 ## 配置说明
