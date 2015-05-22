@@ -72,4 +72,10 @@ code 必选 用户输入的验证码
 
 如输入错误，error_no不为0，error_msg为错误原因
 
-每个key在verify后失效，无论是否验证正确
+*每个key在verify后失效，无论是否验证正确*
+
+## 安全说明和建议
+
+建议gocaptcha服务部署在nginx后，并通过nginx来控制访问权限
+
+仅有showimage接口需要对公网开放，其他接口仅应允许内网访问
