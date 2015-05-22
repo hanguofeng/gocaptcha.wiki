@@ -1,0 +1,75 @@
+# Gocaptcha自带服务说明
+
+## 地址
+
+https://github.com/hanguofeng/gocaptcha/tree/master/samples/gocaptcha-server
+
+## 编译方式
+
+```
+go get github.com/hanguofeng/gocaptcha/samples/gocaptcha-server
+```
+
+## 运行方式
+
+```
+cd $GOPATH
+./gocaptcha-server -c gocaptcha.conf
+```
+
+## 配置文件解释
+
+[配置说明文档](wiki/Config)
+
+## 接口
+
+### /getkey 获取一个验证码key
+
+$HOST/getkey?callback=cb
+
+#### 参数
+callback 可选 jsonp可用的回调函数名
+
+#### 返回
+
+```
+{
+    "error_no": 0,
+    "error_msg": "",
+    "key": "69617779656e367a6a77697237746a6b"
+}
+```
+
+### /showimage 展现验证码图片
+
+$HOST/showimage?key=6d6b76636b326a367a78336e76786267
+
+#### 参数
+key 必选 getkey中获取的key
+
+#### 返回
+
+image/png格式的二进制
+
+### /verify 验证用户输入
+
+$HOST/verify?callback=cb&key=6d6b76636b326a367a78336e76786267&code=mkvc
+
+#### 参数
+callback 可选 jsonp可用的回调函数名
+key 必选 getkey中获取的key
+code 必选 用户输入的验证码
+
+#### 返回
+
+```
+{
+"error_no": 0,
+"error_msg": "",
+"key": "6d6b76636b326a367a78336e76786267"
+}
+```
+
+如输入错误，error_no不为0，error_msg为错误原因
+
+每个key在verify后失效，无论是否验证正确
