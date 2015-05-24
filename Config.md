@@ -14,9 +14,9 @@ port=8089
 logfile=logs/gocaptcha-server.log
 
 [store]
-#验证码内容的存储引擎，可选memcache/buildin
+#验证码内容的存储引擎，可选memcache/redis/buildin
 engine=memcache
-#engine=memcache时的memcache服务器地址，可添加多个
+#engine=memcache/redis时的memcache/redis服务器地址，可添加多个
 @servers=127.0.0.1:11211
 @servers=127.0.0.1:11211
 @servers=127.0.0.1:11211
