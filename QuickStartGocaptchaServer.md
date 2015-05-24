@@ -19,7 +19,7 @@ cd $GOPATH
 
 ## 配置文件解释
 
-[配置说明文档](wiki/Config)
+[配置说明文档](/Config)
 
 ## 接口
 
