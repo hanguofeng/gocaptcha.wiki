@@ -13,7 +13,7 @@ go get github.com/hanguofeng/gocaptcha/samples/gocaptcha-server
 ## 运行方式
 
 ```
-cd $GOPATH
+cd $GOPATH/bin
 ./gocaptcha-server -c gocaptcha.conf
 ```
 
@@ -79,3 +79,9 @@ code 必选 用户输入的验证码
 建议gocaptcha服务部署在nginx后，并通过nginx来控制访问权限
 
 仅有showimage接口需要对公网开放，其他接口仅应允许内网访问
+
+## 生产环境性能建议
+
+建议gocaptcha服务在生产环境中使用时，使用memcache的store模式，原因有二：
+* 此时gocaptcha服务是无状态模块，可任意伸缩，只要配置中store/server一节配置的memcache服务ip一样即可
+* 性能更好，使用buildin模式的存储在并发高时会产生GC问题
