@@ -6,6 +6,8 @@
 word_dict=../../data/en_char
 #验证码生成后到验证的有效期
 life_time=5m
+#刷新图片时是否更新验证码内容
+change_text_on_refresh=true
 
 [service]
 #服务绑定端口
